@@ -1,0 +1,27 @@
+@model FoodShoppingApp.Models.Product
+@{
+    ViewData["Title"] = "Delete Menu Item";
+}
+<section class="admin-page container">
+    <div class="admin-page-heading">
+        <div><span class="admin-kicker">MENU MANAGEMENT</span><h1>Delete menu item</h1><p>Review this item before removing it from your catalogue.</p></div>
+        <a asp-controller="Product" asp-action="Index" class="admin-back-button">← Back to menu items</a>
+    </div>
+    <div class="admin-form-card">
+        <div class="admin-form">
+            <div class="delete-warning-icon">!</div>
+            <h2 class="delete-title">Remove “@Model.Name”?</h2>
+            <p class="delete-copy">This item will no longer appear in the customer menu. Items already included in order history are protected.</p>
+            <div class="admin-product-cell mb-4">
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl)) { <img src="@Model.ImageUrl" alt="@Model.Name" /> }
+                else { <span class="admin-product-placeholder">🍴</span> }
+                <div><strong>@Model.Name</strong><div class="admin-price">৳ @Model.Price.ToString("N2")</div><small class="text-muted">@(Model.Category?.Name ?? "Unassigned")</small></div>
+            </div>
+            <form asp-controller="Product" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post" class="admin-form-actions">
+                @Html.AntiForgeryToken()
+                <a asp-controller="Product" asp-action="Index" class="admin-cancel-button">Cancel</a>
+                <button type="submit" class="admin-danger-button">Delete menu item</button>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,16 @@
+@model IEnumerable<FoodShoppingApp.Models.Product>
+@{ ViewData["Title"] = "Menu Items"; }
+<section class="admin-page container">
+    <div class="admin-page-heading"><div><span class="admin-kicker">STORE CATALOGUE</span><h1>Menu items</h1><p>Add and manage the food, photos, categories and prices customers see.</p></div><a asp-controller="Product" asp-action="Create" class="auth-submit admin-heading-button">＋ Add menu item</a></div>
+    @if (TempData["ProductMessage"] is string message) { <div class="admin-flash">@message</div> }
+    <div class="admin-table-card">
+        <div class="admin-table-head"><div><h2>Your menu</h2><p>@Model.Count() item(s) in the catalogue</p></div></div>
+        <div class="table-responsive"><table class="table admin-table align-middle mb-0"><thead><tr><th>Food item</th><th>Category</th><th>Price</th><th>Description</th><th class="text-end">Actions</th></tr></thead><tbody>
+        @if (!Model.Any()) { <tr><td colspan="5"><div class="admin-empty"><span>🍽️</span><strong>Your menu is ready for its first item.</strong><p>Add a food name, photo and price to publish it.</p><a asp-controller="Product" asp-action="Create" class="auth-submit">Add your first item</a></div></td></tr> }
+        @foreach (var item in Model)
+        {
+            <tr><td><div class="admin-product-cell">@if (!string.IsNullOrWhiteSpace(item.ImageUrl)) { <img src="@item.ImageUrl" alt="@item.Name" /> } else { <span class="admin-product-placeholder">🍴</span> }<strong>@item.Name</strong></div></td><td><span class="admin-category-chip">@(item.Category?.Name ?? "Unassigned")</span></td><td class="admin-price">৳ @item.Price.ToString("N2")</td><td class="admin-description-cell">@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</td><td><div class="admin-row-actions"><a asp-controller="Product" asp-action="Edit" asp-route-id="@item.Id" class="admin-action-edit">Edit</a><a asp-controller="Product" asp-action="Delete" asp-route-id="@item.Id" class="admin-action-delete">Delete</a></div></td></tr>
+        }
+        </tbody></table></div>
+    </div>
+</section>

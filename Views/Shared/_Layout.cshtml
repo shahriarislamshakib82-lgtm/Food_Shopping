@@ -1,0 +1,84 @@
+@using FoodShoppingApp.Helpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Crave & Co.</title>
+    <meta name="theme-color" content="#211714" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FoodShoppingApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark food-navbar">
+            <div class="container nav-shell">
+                <a class="navbar-brand food-brand" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">C</span>
+                    <span>Crave<span class="brand-amp">&</span>Co.<small>GOOD FOOD, GOOD MOOD</small></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#foodNavbar"
+                        aria-controls="foodNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="foodNavbar">
+                    <ul class="navbar-nav mx-auto align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Shop" asp-action="Index">Explore Menu</a></li>
+                        @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Checkout" asp-action="MyOrders">My Orders</a></li>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Dashboard">Dashboard</a></li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Login">Admin</a></li>
+                        }
+                    </ul>
+                    <div class="nav-actions">
+                        <a class="nav-cart" asp-controller="Cart" asp-action="Index" aria-label="Shopping cart">
+                            <span>🛒</span> Cart
+                            @if (CartHelper.GetCartCount(Context.Session) > 0)
+                            {
+                                <span class="cart-count">@CartHelper.GetCartCount(Context.Session)</span>
+                            }
+                        </a>
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="site-main">
+        @RenderBody()
+    </main>
+
+    <footer class="food-footer">
+        <div class="container footer-inner">
+            <div>
+                <a class="footer-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">C</span> Crave<span>&</span>Co.</a>
+                <p>Fresh cravings, happy moments. Made with care and served with a little extra love.</p>
+            </div>
+            <div class="footer-links">
+                <a asp-controller="Shop" asp-action="Index">Explore Menu</a>
+                <a asp-controller="Checkout" asp-action="MyOrders">My Orders</a>
+                <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+            <div class="footer-copy">&copy; @DateTime.Now.Year Crave & Co. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,44 @@
+@model FoodShoppingApp.Models.AdminLoginViewModel
+@{
+    ViewData["Title"] = "Admin Sign In";
+}
+
+<section class="auth-page auth-page-admin">
+    <div class="auth-card">
+        <div class="auth-visual auth-visual-admin">
+            <div class="auth-visual-shade"></div>
+            <a class="auth-visual-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">C</span> Crave<span>&</span>Co.</a>
+            <div class="auth-visual-copy">
+                <span class="admin-eyebrow">CRAVE & CO. / CONTROL CENTRE</span>
+                <h1>Run your<br /><em>business</em><br />beautifully.</h1>
+                <p>Manage your menu, keep orders moving and stay on top of your restaurant operations.</p>
+                <div class="admin-visual-points"><span>01 &nbsp; Menu management</span><span>02 &nbsp; Order operations</span><span>03 &nbsp; Store insights</span></div>
+            </div>
+        </div>
+        <div class="auth-form-panel">
+            <div class="auth-form-inner">
+                <a class="auth-back-link" asp-controller="Home" asp-action="Index">← Back to website</a>
+                <span class="auth-kicker">ADMINISTRATOR ACCESS</span>
+                <h2>Welcome, admin</h2>
+                <p class="auth-intro">Sign in to open your management dashboard.</p>
+                <div asp-validation-summary="All" class="auth-validation" role="alert"></div>
+                <form asp-controller="Admin" asp-action="Login" method="post" class="auth-form">
+                    @Html.AntiForgeryToken()
+                    <div class="auth-field">
+                        <label asp-for="Email">Admin email</label>
+                        <input asp-for="Email" class="form-control" placeholder="admin@example.com" autocomplete="username" />
+                        <span asp-validation-for="Email" class="field-validation"></span>
+                    </div>
+                    <div class="auth-field">
+                        <label asp-for="Password">Password</label>
+                        <div class="password-wrap"><input asp-for="Password" class="form-control" placeholder="Enter your password" autocomplete="current-password" /><button type="button" class="password-toggle" data-toggle-password="Password" aria-label="Show password">Show</button></div>
+                        <span asp-validation-for="Password" class="field-validation"></span>
+                    </div>
+                    <button type="submit" class="auth-submit auth-submit-dark">Access dashboard <span>→</span></button>
+                </form>
+                <div class="auth-admin-note"><span class="auth-lock">▣</span><span><strong>Restricted area</strong><small>For authorised Crave & Co. administrators only.</small></span></div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> <script>document.querySelectorAll('[data-toggle-password]').forEach(button => button.addEventListener('click', () => { const input = document.getElementById(button.dataset.togglePassword); const showing = input.type === 'text'; input.type = showing ? 'password' : 'text'; button.textContent = showing ? 'Show' : 'Hide'; button.setAttribute('aria-label', showing ? 'Show password' : 'Hide password'); }));</script> }

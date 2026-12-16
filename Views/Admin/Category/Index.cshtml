@@ -1,0 +1,10 @@
+@model IEnumerable<FoodShoppingApp.Models.Category>
+@{ ViewData["Title"] = "Categories"; }
+<section class="admin-page container">
+    <div class="admin-page-heading"><div><span class="admin-kicker">STORE ORGANISATION</span><h1>Categories</h1><p>Group your food items so customers can explore the menu easily.</p></div><a asp-controller="Category" asp-action="Create" class="auth-submit admin-heading-button">＋ Add category</a></div>
+    @if (TempData["CategoryMessage"] is string message) { <div class="admin-flash">@message</div> }
+    <div class="admin-table-card"><div class="admin-table-head"><div><h2>Menu categories</h2><p>@Model.Count() category(ies)</p></div></div><div class="table-responsive"><table class="table admin-table mb-0"><thead><tr><th>Category name</th><th>Products</th><th class="text-end">Actions</th></tr></thead><tbody>
+    @if (!Model.Any()) { <tr><td colspan="3"><div class="admin-empty"><span>▦</span><strong>No categories created yet</strong><p>Create categories before adding menu items.</p><a asp-controller="Category" asp-action="Create" class="auth-submit">Create first category</a></div></td></tr> }
+    @foreach (var category in Model) { <tr><td><strong>@category.Name</strong></td><td>@category.Products.Count item(s)</td><td><div class="admin-row-actions"><a asp-controller="Category" asp-action="Edit" asp-route-id="@category.Id" class="admin-action-edit">Edit</a><a asp-controller="Category" asp-action="Delete" asp-route-id="@category.Id" class="admin-action-delete">Delete</a></div></td></tr> }
+    </tbody></table></div></div>
+</section>

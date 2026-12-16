@@ -1,0 +1,132 @@
+@{
+    ViewData["Title"] = "Fresh food, happy moments";
+}
+
+<section class="hero-section">
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <div class="hero-kicker"><span class="kicker-dot"></span> FRESHLY MADE. ALWAYS DELICIOUS.</div>
+            <h1>Good food.<br /><span>Great mood.</span></h1>
+            <p class="hero-description">Big flavours, fresh ingredients and feel-good bites. Your next favourite meal is just a few clicks away.</p>
+            <div class="hero-buttons">
+                <a class="btn btn-crave" asp-controller="Shop" asp-action="Index">Explore the menu <span>→</span></a>
+                <a class="hero-watch-link" href="#food-films"><span class="play-circle">▶</span> Watch our food films</a>
+            </div>
+            <div class="hero-trust">
+                <span>✦ Freshly prepared</span>
+                <span>✦ Big on flavour</span>
+                <span>✦ Made for sharing</span>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-main">
+                <img src="@Url.Content("~/images/burger-feature.webp")" alt="Juicy gourmet burger with fresh lettuce and tomato" />
+            </div>
+            <div class="hero-image-float">
+                <img src="@Url.Content("~/images/pizza-feature.webp")" alt="Freshly baked vegetable pizza" />
+            </div>
+            <div class="hero-sticker"><strong>100%</strong><span>CRAVE<br />WORTHY</span></div>
+            <div class="hero-image-caption"><span>Made fresh</span><strong>with love ♥</strong></div>
+        </div>
+    </div>
+    <div class="hero-bottom-wave"></div>
+</section>
+
+<section class="promise-strip">
+    <div class="container promise-grid">
+        <div><span class="promise-icon">🥬</span><span><strong>Fresh ingredients</strong><small>Quality in every bite</small></span></div>
+        <div><span class="promise-icon">🔥</span><span><strong>Made to order</strong><small>Fresh from our kitchen</small></span></div>
+        <div><span class="promise-icon">🍔</span><span><strong>Flavour first</strong><small>Food worth craving</small></span></div>
+        <div><span class="promise-icon">💛</span><span><strong>Good times</strong><small>Share something delicious</small></span></div>
+    </div>
+</section>
+
+<section class="section-block container" id="favourites">
+    <div class="section-heading">
+        <div><span class="section-eyebrow">A LITTLE SOMETHING DELICIOUS</span><h2>Find your <em>happy plate.</em></h2></div>
+        <a class="text-link" asp-controller="Shop" asp-action="Index">View full menu <span>→</span></a>
+    </div>
+    <div class="favourite-grid">
+        <a class="favourite-card favourite-pizza" asp-controller="Shop" asp-action="Index">
+            <img src="@Url.Content("~/images/pizza-feature.webp")" alt="Colourful freshly baked pizza" loading="lazy" />
+            <span class="favourite-overlay"></span>
+            <span class="favourite-label"><small>CHEESY, CRISPY, LOVELY</small><strong>Pizza time</strong><b>Explore menu ↗</b></span>
+        </a>
+        <a class="favourite-card favourite-burger" asp-controller="Shop" asp-action="Index">
+            <img src="@Url.Content("~/images/burger-feature.webp")" alt="Gourmet burger with lettuce and tomato" loading="lazy" />
+            <span class="favourite-overlay"></span>
+            <span class="favourite-label"><small>STACKED WITH GOODNESS</small><strong>Burger bliss</strong><b>Explore menu ↗</b></span>
+        </a>
+    </div>
+</section>
+
+<section class="food-film-section" id="food-films">
+    <div class="container">
+        <div class="section-heading section-heading-light">
+            <div><span class="section-eyebrow">FRESH FROM THE KITCHEN</span><h2>Feast your <em>eyes.</em></h2><p>Watch the flavour come to life.</p></div>
+            <span class="film-badge">▶ FOOD FILMS</span>
+        </div>
+        <div class="film-grid">
+            <article class="film-card">
+                <div class="film-frame">
+                    <video class="film-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture poster="@Url.Content("~/images/pizza-feature.webp")">
+                        <source src="@Url.Content("~/videos/pizza.mp4")" type="video/mp4" />
+                        Your browser does not support HTML video.
+                    </video>
+                    <button class="film-play-fallback" type="button" hidden aria-label="Play food video">▶ Tap to play</button>
+                    <span class="film-tag">PIZZA MOMENT</span>
+                </div>
+                <div class="film-caption"><strong>That fresh-from-the-oven feeling</strong><span>01 / PIZZA</span></div>
+            </article>
+            <article class="film-card film-card-featured">
+                <div class="film-frame">
+                    <video class="film-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture poster="@Url.Content("~/images/burger-feature.webp")">
+                        <source src="@Url.Content("~/videos/burger.mp4")" type="video/mp4" />
+                        Your browser does not support HTML video.
+                    </video>
+                    <button class="film-play-fallback" type="button" hidden aria-label="Play food video">▶ Tap to play</button>
+                    <span class="film-tag">BURGER LOVE</span>
+                </div>
+                <div class="film-caption"><strong>Layers of deliciousness</strong><span>02 / BURGER</span></div>
+            </article>
+            <article class="film-card">
+                <div class="film-frame">
+                    <video class="film-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture poster="@Url.Content("~/images/pizza-feature.webp")">
+                        <source src="@Url.Content("~/videos/food-reel.mp4")" type="video/mp4" />
+                        Your browser does not support HTML video.
+                    </video>
+                    <button class="film-play-fallback" type="button" hidden aria-label="Play food video">▶ Tap to play</button>
+                    <span class="film-tag">KITCHEN STORIES</span>
+                </div>
+                <div class="film-caption"><strong>A little food, a lot of joy</strong><span>03 / THE VIBE</span></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="container section-block why-section">
+    <div class="why-photo">
+        <img src="@Url.Content("~/images/pizza-feature.webp")" alt="Fresh pizza topped with colourful ingredients" loading="lazy" />
+        <div class="why-note"><span>GOOD FOOD</span><strong>brings us<br />together.</strong></div>
+    </div>
+    <div class="why-copy">
+        <span class="section-eyebrow">MORE THAN JUST A MEAL</span>
+        <h2>Made for the<br /><em>moments that matter.</em></h2>
+        <p>Whether it’s a quick lunch, a cosy night in or a table full of friends, we’re here to make every bite feel special.</p>
+        <ul class="why-list">
+            <li><span>✓</span> Fresh flavours and feel-good favourites</li>
+            <li><span>✓</span> Easy browsing and simple ordering</li>
+            <li><span>✓</span> Your cravings, just a click away</li>
+        </ul>
+        <a class="btn btn-crave" asp-controller="Shop" asp-action="Index">Order something lovely <span>→</span></a>
+    </div>
+</section>
+
+<section class="bottom-cta">
+    <div class="container bottom-cta-inner">
+        <div><span class="section-eyebrow">YOUR NEXT BITE IS CALLING</span><h2>Hungry yet?</h2><p>Let's make today a little more delicious.</p></div>
+        <a class="btn btn-light-crave" asp-controller="Shop" asp-action="Index">Let's order <span>→</span></a>
+    </div>
+</section>

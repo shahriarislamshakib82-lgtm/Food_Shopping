@@ -1,0 +1,81 @@
+@model IEnumerable<FoodShoppingApp.Models.Product>
+@using FoodShoppingApp.Models
+@{
+    ViewData["Title"] = "Explore Menu";
+    var categories = ViewBag.Categories as IEnumerable<Category> ?? Enumerable.Empty<Category>();
+    var selectedCategoryId = ViewBag.SelectedCategoryId as int?;
+}
+
+<section class="shop-hero">
+    <div class="container shop-hero-inner">
+        <div><span class="section-eyebrow">MADE FRESH, JUST FOR YOU</span><h1>Explore the <em>menu.</em></h1><p>Find your new favourite. Big flavour starts here.</p></div>
+        <div class="shop-hero-emoji">🍕 <span>🍔</span></div>
+    </div>
+</section>
+
+<section class="container shop-shell">
+    @if (TempData["CartMessage"] is string cartMessage)
+    {
+        <div class="alert alert-success cart-alert">@cartMessage</div>
+    }
+
+    <div class="shop-tools">
+        <form method="get" asp-controller="Shop" asp-action="Index" class="food-search">
+            <span>⌕</span>
+            <input type="search" name="q" value="@ViewBag.SearchTerm" placeholder="Search for your next favourite..." aria-label="Search products" />
+            <button type="submit">Search</button>
+        </form>
+        <div class="category-pills">
+            <a class="category-pill @(selectedCategoryId == null ? "active" : "")" asp-controller="Shop" asp-action="Index" asp-route-q="@ViewBag.SearchTerm">All items</a>
+            @foreach (var cat in categories)
+            {
+                <a class="category-pill @(selectedCategoryId == cat.Id ? "active" : "")"
+                   asp-controller="Shop" asp-action="Index" asp-route-categoryId="@cat.Id" asp-route-q="@ViewBag.SearchTerm">@cat.Name</a>
+            }
+        </div>
+    </div>
+
+    <div class="menu-results-heading">
+        <div><span class="section-eyebrow">THE GOOD STUFF</span><h2>Made to make you smile</h2></div>
+        <span class="result-count">@Model.Count() delicious choice(s)</span>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-menu"><span>🍽️</span><h3>Nothing on the plate just yet</h3><p>Try another search or choose a different category.</p><a class="btn btn-crave" asp-controller="Shop" asp-action="Index">Show all items</a></div>
+    }
+    else
+    {
+        <div class="food-product-grid">
+            @foreach (var item in Model)
+            {
+                <article class="food-product-card">
+                    <a class="food-product-image" asp-controller="Shop" asp-action="Details" asp-route-id="@item.Id">
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" alt="@item.Name" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="no-product-image">🍴</div>
+                        }
+                        <span class="image-view-label">View details ↗</span>
+                    </a>
+                    <div class="food-product-info">
+                        <span class="product-category">@item.Category?.Name</span>
+                        <h3>@item.Name</h3>
+                        <div class="product-card-bottom">
+                            <strong>৳ @item.Price.ToString("0.00")</strong>
+                            <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productId" value="@item.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="add-cart-button" aria-label="Add @item.Name to cart">+</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

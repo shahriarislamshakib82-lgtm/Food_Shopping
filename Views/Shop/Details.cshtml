@@ -1,0 +1,33 @@
+@model FoodShoppingApp.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+<section class="container product-details-shell">
+    <a class="back-to-menu" asp-controller="Shop" asp-action="Index">← Back to menu</a>
+    <div class="product-details-card">
+        <div class="product-details-image">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" />
+            }
+            else
+            {
+                <div class="no-product-image">🍴</div>
+            }
+        </div>
+        <div class="product-details-copy">
+            <span class="section-eyebrow">A CRAVE-WORTHY CHOICE</span>
+            <h1>@Model.Name</h1>
+            <span class="details-category">@Model.Category?.Name</span>
+            <div class="details-price">৳ @Model.Price.ToString("0.00")</div>
+            <p>@Model.Description</p>
+            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="details-order-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <label for="quantity">Quantity</label>
+                <input id="quantity" type="number" name="quantity" value="1" min="1" max="99" class="form-control" />
+                <button type="submit" class="btn btn-crave">Add to cart <span>→</span></button>
+            </form>
+        </div>
+    </div>
+</section>

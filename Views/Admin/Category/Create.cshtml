@@ -1,0 +1,7 @@
+@model FoodShoppingApp.Models.Category
+@{ ViewData["Title"] = "Create category"; }
+<section class="admin-page container">
+    <div class="admin-page-heading"><div><span class="admin-kicker">STORE ORGANISATION</span><h1>Create category</h1><p>Add a category to organise your menu.</p></div><a asp-controller="Category" asp-action="Index" class="admin-back-button">← Back to categories</a></div>
+    <div class="admin-form-card"><div class="admin-form-card-head"><span class="admin-form-icon">▦</span><div><h2>Category details</h2><p>Keep category names clear and easy to understand.</p></div></div><form asp-controller="Category" asp-action="Create" method="post" class="admin-form">@Html.AntiForgeryToken()<div asp-validation-summary="All" class="auth-validation"></div><div class="auth-field"><label asp-for="Name">Category name *</label><input asp-for="Name" class="form-control" placeholder="e.g. Burgers, Pizza, Drinks" /><span asp-validation-for="Name" class="field-validation"></span></div><div class="admin-form-actions"><a asp-controller="Category" asp-action="Index" class="admin-cancel-button">Cancel</a><button type="submit" class="auth-submit admin-save-button">Save category <span>→</span></button></div></form></div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

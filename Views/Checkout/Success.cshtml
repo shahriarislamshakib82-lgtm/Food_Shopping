@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Order placed"; }
+<section class="customer-page container">
+    <div class="customer-empty-state order-success-state">
+        <span>✓</span>
+        <span class="section-eyebrow">ORDER CONFIRMED</span>
+        <h1>Your order is on its way to our kitchen.</h1>
+        <p>Thank you for choosing Crave & Co. You can follow your order status from your account.</p>
+        <div class="success-actions"><a class="auth-submit" asp-controller="Checkout" asp-action="MyOrders">View my orders <span>→</span></a><a class="admin-cancel-button" asp-controller="Shop" asp-action="Index">Continue shopping</a></div>
+    </div>
+</section>

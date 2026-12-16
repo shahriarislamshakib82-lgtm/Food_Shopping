@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<section class="auth-page">
+    <div class="auth-card">
+        <div class="auth-visual auth-visual-register">
+            <div class="auth-visual-shade"></div>
+            <a class="auth-visual-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">C</span> Crave<span>&</span>Co.</a>
+            <div class="auth-visual-copy">
+                <span class="section-eyebrow">A SEAT AT OUR TABLE</span>
+                <h1>Good things<br />start with <em>you.</em></h1>
+                <p>Create your account and make ordering your favourite food easier every time.</p>
+                <div class="auth-visual-note"><span>✦</span> Explore the menu and save your order history.</div>
+            </div>
+        </div>
+        <div class="auth-form-panel">
+            <div class="auth-form-inner">
+                <a class="auth-back-link" asp-controller="Home" asp-action="Index">← Back to home</a>
+                <span class="auth-kicker">JOIN CRAVE & CO.</span>
+                <h2>Create your account</h2>
+                <p class="auth-intro">A few details and you are ready to order.</p>
+                @if (ViewBag.Error is string error)
+                {
+                    <div class="auth-alert" role="alert">@error</div>
+                }
+                <form asp-controller="Account" asp-action="Register" method="post" class="auth-form">
+                    @Html.AntiForgeryToken()
+                    <div class="auth-field">
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+                    </div>
+                    <div class="auth-field">
+                        <label for="password">Create password</label>
+                        <div class="password-wrap"><input id="password" name="password" type="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password" /><button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password">Show</button></div>
+                        <small class="auth-help">Use uppercase, lowercase, a number and a symbol.</small>
+                    </div>
+                    <button type="submit" class="auth-submit">Create account <span>→</span></button>
+                </form>
+                <p class="auth-switch">Already have an account? <a asp-controller="Account" asp-action="Login">Sign in</a></p>
+                <div class="auth-secure-note"><span>●</span> Your account details are protected.</div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts { <script>document.querySelectorAll('[data-toggle-password]').forEach(button => button.addEventListener('click', () => { const input = document.getElementById(button.dataset.togglePassword); const showing = input.type === 'text'; input.type = showing ? 'password' : 'text'; button.textContent = showing ? 'Show' : 'Hide'; button.setAttribute('aria-label', showing ? 'Show password' : 'Hide password'); }));</script> }

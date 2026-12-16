@@ -1,0 +1,22 @@
+@model FoodShoppingApp.Models.Product
+@{ ViewData["Title"] = "Add Menu Item"; }
+<section class="admin-page container">
+    <div class="admin-page-heading"><div><span class="admin-kicker">MENU MANAGEMENT</span><h1>Add a menu item</h1><p>Add the food name, category, price and a photo. It will appear in your customer menu.</p></div><a asp-controller="Product" asp-action="Index" class="admin-back-button">← Back to menu items</a></div>
+    <div class="admin-form-card">
+        <div class="admin-form-card-head"><span class="admin-form-icon">＋</span><div><h2>Item information</h2><p>Fields marked with * are required.</p></div></div>
+        <form asp-controller="Product" asp-action="Create" method="post" enctype="multipart/form-data" class="admin-form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="auth-validation"></div>
+            <div class="admin-form-grid">
+                <div class="auth-field"><label asp-for="Name">Food name *</label><input asp-for="Name" class="form-control" placeholder="e.g. Classic Beef Burger" /><span asp-validation-for="Name" class="field-validation"></span></div>
+                <div class="auth-field"><label asp-for="CategoryId">Category *</label><select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories"><option value="">Choose a category</option></select><span asp-validation-for="CategoryId" class="field-validation"></span><small class="auth-help">Need a new group? <a asp-controller="Category" asp-action="Create">Create a category</a></small></div>
+                <div class="auth-field"><label asp-for="Price">Price (BDT) *</label><div class="price-input-wrap"><span>৳</span><input asp-for="Price" class="form-control" type="number" min="0.01" step="0.01" placeholder="0.00" /></div><span asp-validation-for="Price" class="field-validation"></span></div>
+                <div class="auth-field"><label for="imageFile">Food photo</label><input id="imageFile" name="imageFile" type="file" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" /><small class="auth-help">JPG, PNG, WEBP or GIF · Maximum 5 MB</small><span class="field-validation" asp-validation-for="ImageUrl"></span><span class="field-validation" data-valmsg-for="ImageFile"></span></div>
+                <div class="auth-field admin-form-wide"><label asp-for="ImageUrl">Or use an image URL</label><input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/food-photo.jpg (optional)" /><span asp-validation-for="ImageUrl" class="field-validation"></span></div>
+                <div class="auth-field admin-form-wide"><label asp-for="Description">Description</label><textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the ingredients, taste or serving size..."></textarea><span asp-validation-for="Description" class="field-validation"></span></div>
+            </div>
+            <div class="admin-form-actions"><a asp-controller="Product" asp-action="Index" class="admin-cancel-button">Cancel</a><button type="submit" class="auth-submit admin-save-button">Save menu item <span>→</span></button></div>
+        </form>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

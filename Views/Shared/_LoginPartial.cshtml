@@ -1,0 +1,23 @@
+<div class="auth-links">
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <span class="welcome-user">Hi, @(User.Identity.Name?.Split('@')[0] ?? "there")</span>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="auth-link" asp-controller="Admin" asp-action="Dashboard">Admin console</a>
+    }
+    else
+    {
+        <a class="auth-link" asp-controller="Checkout" asp-action="MyOrders">My orders</a>
+    }
+    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="auth-link-button">Logout</button>
+    </form>
+}
+else
+{
+    <a class="auth-link" asp-controller="Account" asp-action="Login">Login</a>
+    <a class="auth-register" asp-controller="Account" asp-action="Register">Sign up</a>
+}
+</div>

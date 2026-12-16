@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Welcome Back";
+}
+
+<section class="auth-page">
+    <div class="auth-card">
+        <div class="auth-visual auth-visual-customer">
+            <div class="auth-visual-shade"></div>
+            <a class="auth-visual-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">C</span> Crave<span>&</span>Co.</a>
+            <div class="auth-visual-copy">
+                <span class="section-eyebrow">GOOD FOOD, GOOD MOOD</span>
+                <h1>Your next<br /><em>craving</em> awaits.</h1>
+                <p>Sign in to discover your favourites, keep track of your orders and make every meal a little more special.</p>
+                <div class="auth-visual-note"><span>✦</span> Fresh picks. Easy ordering. Happy moments.</div>
+            </div>
+        </div>
+        <div class="auth-form-panel">
+            <div class="auth-form-inner">
+                <a class="auth-back-link" asp-controller="Home" asp-action="Index">← Back to home</a>
+                <span class="auth-kicker">CUSTOMER ACCOUNT</span>
+                <h2>Welcome back</h2>
+                <p class="auth-intro">Enter your details to continue to Crave & Co.</p>
+                @if (ViewBag.Error is string error)
+                {
+                    <div class="auth-alert" role="alert">@error</div>
+                }
+                <form asp-controller="Account" asp-action="Login" method="post" class="auth-form">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                    <div class="auth-field">
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="username" />
+                    </div>
+                    <div class="auth-field">
+                        <div class="auth-label-row"><label for="password">Password</label></div>
+                        <div class="password-wrap"><input id="password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" /><button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password">Show</button></div>
+                    </div>
+                    <button type="submit" class="auth-submit">Sign in <span>→</span></button>
+                </form>
+                <p class="auth-switch">New to Crave & Co.? <a asp-controller="Account" asp-action="Register">Create an account</a></p>
+                <div class="auth-secure-note"><span>●</span> Your account details are protected.</div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts { <script>document.querySelectorAll('[data-toggle-password]').forEach(button => button.addEventListener('click', () => { const input = document.getElementById(button.dataset.togglePassword); const showing = input.type === 'text'; input.type = showing ? 'password' : 'text'; button.textContent = showing ? 'Show' : 'Hide'; button.setAttribute('aria-label', showing ? 'Show password' : 'Hide password'); }));</script> }

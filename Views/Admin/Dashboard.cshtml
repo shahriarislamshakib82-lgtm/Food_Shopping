@@ -1,0 +1,18 @@
+@model FoodShoppingApp.Models.ViewModels.AdminDashboardViewModel
+@{ ViewData["Title"] = "Admin Dashboard"; }
+<section class="admin-page container">
+    <div class="admin-dashboard-top"><div><span class="admin-kicker">CRAVE & CO. / OVERVIEW</span><h1>Good day, Admin.</h1><p>Here is what is happening in your store today.</p></div><div class="admin-dashboard-actions"><a asp-controller="Product" asp-action="Create" class="auth-submit">＋ Add menu item</a><form asp-controller="Admin" asp-action="Logout" method="post">@Html.AntiForgeryToken()<button type="submit" class="admin-logout-button">Sign out</button></form></div></div>
+    <div class="admin-stat-grid">
+        <article class="admin-stat-card"><span class="admin-stat-icon stat-orange">▣</span><span class="admin-stat-label">Menu items</span><strong>@Model.ProductCount</strong><small>Food items in your catalogue</small></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon stat-purple">▦</span><span class="admin-stat-label">Categories</span><strong>@Model.CategoryCount</strong><small>Menu groups</small></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon stat-blue">▤</span><span class="admin-stat-label">Total orders</span><strong>@Model.OrderCount</strong><small>@Model.PendingOrderCount pending orders</small></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon stat-green">৳</span><span class="admin-stat-label">Order value</span><strong>৳ @Model.SalesTotal.ToString("N0")</strong><small>Excluding cancelled orders</small></article>
+    </div>
+    <div class="admin-dashboard-grid">
+        <div class="admin-table-card"><div class="admin-table-head"><div><h2>Recent orders</h2><p>Latest customer activity</p></div><a asp-controller="Order" asp-action="Index" class="admin-view-all">View all →</a></div><div class="table-responsive"><table class="table admin-table mb-0"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+        @if (!Model.RecentOrders.Any()) { <tr><td colspan="5"><div class="admin-empty compact"><span>🧾</span><strong>No orders yet</strong><p>New customer orders will appear here.</p></div></td></tr> }
+        @foreach (var order in Model.RecentOrders) { <tr><td><strong>#@order.Id</strong></td><td>@(order.User?.Email ?? "Customer")</td><td>@order.OrderDate.ToLocalTime().ToString("dd MMM yyyy")</td><td class="admin-price">৳ @order.TotalAmount.ToString("N2")</td><td><span class="admin-status status-@order.Status.ToLowerInvariant()">@order.Status</span></td></tr> }
+        </tbody></table></div></div>
+        <aside class="admin-quick-card"><span class="admin-kicker">QUICK MANAGEMENT</span><h2>Keep your store moving.</h2><p>Manage the essentials from one place.</p><a asp-controller="Product" asp-action="Index"><span>🍔</span><span><strong>Products & menu</strong><small>Add photos, names and prices</small></span><b>→</b></a><a asp-controller="Category" asp-action="Index"><span>▦</span><span><strong>Categories</strong><small>Organise your menu</small></span><b>→</b></a><a asp-controller="Order" asp-action="Index"><span>🧾</span><span><strong>Orders</strong><small>Review and update orders</small></span><b>→</b></a><a asp-controller="Discount" asp-action="Index"><span>％</span><span><strong>Discount coupons</strong><small>Create and manage offers</small></span><b>→</b></a><a asp-controller="Admin" asp-action="Register"><span>♙</span><span><strong>Admin accounts</strong><small>Add an authorised teammate</small></span><b>→</b></a></aside>
+    </div>
+</section>

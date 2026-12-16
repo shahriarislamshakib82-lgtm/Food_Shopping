@@ -1,0 +1,15 @@
+@model FoodShoppingApp.Models.Order
+@{
+    ViewData["Title"] = "Order Invoice";
+    var subtotal = Model.OrderItems.Sum(i => i.Price * i.Quantity);
+}
+<section class="customer-page container invoice-page">
+    <div class="customer-page-heading"><span class="section-eyebrow">THANK YOU FOR CHOOSING CRAVE & CO.</span><h1>Your order receipt</h1><p>Keep this invoice for your records.</p></div>
+    <div class="invoice-card">
+        <div class="invoice-top"><div><a class="footer-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">C</span> Crave<span>&</span>Co.</a><p>Fresh cravings, happy moments.</p></div><div class="invoice-number"><span>ORDER NUMBER</span><strong>#@Model.Id</strong><small>@Model.OrderDate.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</small></div></div>
+        <div class="invoice-status-row"><span>Order status</span><span class="admin-status status-@Model.Status.ToLowerInvariant()">@Model.Status</span></div>
+        <div class="table-responsive"><table class="table customer-table mb-0"><thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th class="text-end">Total</th></tr></thead><tbody>@foreach (var item in Model.OrderItems) { <tr><td><strong>@item.Product.Name</strong></td><td>@item.Quantity</td><td>৳ @item.Price.ToString("N2")</td><td class="text-end">৳ @((item.Price * item.Quantity).ToString("N2"))</td></tr> }</tbody></table></div>
+        <div class="invoice-summary"><div><span>Subtotal</span><strong>৳ @subtotal.ToString("N2")</strong></div>@if (!string.IsNullOrEmpty(Model.DiscountCode)) { <div><span>Discount (@Model.DiscountCode)</span><strong class="admin-price">− ৳ @Model.DiscountAmount.ToString("N2")</strong></div> }<div class="invoice-total"><span>Total payable</span><strong>৳ @Model.TotalAmount.ToString("N2")</strong></div><div><span>Payment method</span><strong>@Model.PaymentMethod</strong></div></div>
+        <div class="invoice-actions"><a asp-controller="Shop" asp-action="Index" class="auth-submit">Continue shopping <span>→</span></a><button type="button" onclick="window.print()" class="admin-cancel-button">Print invoice</button><a asp-controller="Checkout" asp-action="MyOrders" class="admin-cancel-button">My orders</a></div>
+    </div>
+</section>
